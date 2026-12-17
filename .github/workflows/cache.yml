@@ -1,0 +1,60 @@
+name: build nix cache
+
+on:
+  workflow_dispatch:
+    inputs:
+      update_nixpkgs:
+        description: also update the nixpkgs pin
+        type: boolean
+        default: false
+  push:
+    paths: ['pkgs/**', 'default.nix', 'scripts/**', '.github/workflows/cache.yml']
+  schedule:
+    - cron: '30 21 * * *' # 03:00 IST, same as sunny-aur
+
+permissions:
+  contents: write
+
+concurrency: nix-cache
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: cachix/install-nix-action@v31
+        with:
+          github_access_token: ${{ github.token }}
+
+      - name: Decide whether to bump nixpkgs
+        run: |
+          # Mondays only: a nixpkgs bump rebuilds everything.
+          if [ "${{ inputs.update_nixpkgs }}" = true ] ||
+             { [ "${{ github.event_name }}" = schedule ] && [ "$(date -u +%u)" = 1 ]; }; then
+            echo "UPDATE_NIXPKGS=true" >> "$GITHUB_ENV"
+          fi
+
+      - name: Update, build, upload, gc
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NIX_SIGNING_KEY: ${{ secrets.NIX_SIGNING_KEY }}
+        run: |
+          [ -n "$NIX_SIGNING_KEY" ] || { echo "::error::NIX_SIGNING_KEY secret is missing"; exit 1; }
+          export NIX_KEY_FILE="$RUNNER_TEMP/cache-key"
+          (umask 077; printf '%s' "$NIX_SIGNING_KEY" > "$NIX_KEY_FILE")
+          nix --extra-experimental-features 'nix-command flakes' \
+            shell nixpkgs#npins -c python3 scripts/cache.py
+
+      - name: Commit new pins
+        if: ${{ !cancelled() }}
+        run: |
+          [ -f npins/sources.json ] || exit 0
+          git add npins
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "update pins"
+          git pull --rebase
+          git push

@@ -1,0 +1,3 @@
+result*
+*.secret
+__pycache__/
