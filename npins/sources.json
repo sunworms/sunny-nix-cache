@@ -1,0 +1,25 @@
+{
+  "pins": {
+    "nixpkgs": {
+      "type": "Channel",
+      "name": "nixos-unstable",
+      "artifact": "nixexprs.tar.xz",
+      "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1143173.0e38b80e8995/nixexprs.tar.xz",
+      "hash": "sha256-Tc0WyYoS6/KxHqm+f/ooxVXN+gkCKskTbI52wMeiFdI="
+    },
+    "noctalia-git": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "noctalia-dev",
+        "repo": "noctalia"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "eb5fdb2fbfef43e19ff10a534484e714e583844b",
+      "url": "https://github.com/noctalia-dev/noctalia/archive/eb5fdb2fbfef43e19ff10a534484e714e583844b.tar.gz",
+      "hash": "sha256-WxQqawv1izGMi0lyIfLq/+siSynPmP8s6yaB5VqXN44="
+    }
+  },
+  "version": 8
+}
