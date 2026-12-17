@@ -11,5 +11,5 @@
   });
 in
   fastfetch.override {
-    inherit fastfetchUnwrapped;
+    fastfetch-unwrapped = fastfetchUnwrapped;
   }
