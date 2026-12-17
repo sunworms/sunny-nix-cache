@@ -11,6 +11,6 @@
   call = file: pkgs.callPackage file {inherit pins;};
 in {
   noctalia-git = call ./pkgs/noctalia-git.nix;
-  p7zip-rar = call ./pkgs/p7zip-rar.nix;
-  yazi-unfree = call ./pkgs/yazi-unfree.nix;
+  p7zip-rar = pkgs.callPackage ./pkgs/p7zip-rar.nix;
+  yazi-unfree = pkgs.callPackage ./pkgs/yazi-unfree.nix;
 }
