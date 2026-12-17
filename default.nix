@@ -5,7 +5,7 @@
   pins = import ./npins;
   pkgs = import pins.nixpkgs {
     inherit system;
-    config = {};
+    config = {allowUnfree = true;};
     overlays = [];
   };
   call = file: pkgs.callPackage file {inherit pins;};
