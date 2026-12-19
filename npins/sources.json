@@ -16,9 +16,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "0018fbb1cc287f9d1a96d5e678b6e97db536d99b",
-      "url": "https://github.com/noctalia-dev/noctalia/archive/0018fbb1cc287f9d1a96d5e678b6e97db536d99b.tar.gz",
-      "hash": "sha256-fZ+PYHkKYtkPn10XNxlVYh6Zdl2kbsWQeccfJKEp4Ns="
+      "revision": "c72e80d267182fa1db79b044cdcaaa4f8478c83c",
+      "url": "https://github.com/noctalia-dev/noctalia/archive/c72e80d267182fa1db79b044cdcaaa4f8478c83c.tar.gz",
+      "hash": "sha256-XxGHhwanUeKB9OISV7sD/wpxf/9VlK4I/mIZHasafo8="
     }
   },
   "version": 8
