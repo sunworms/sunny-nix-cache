@@ -4,8 +4,8 @@
       "type": "Channel",
       "name": "nixos-unstable",
       "artifact": "nixexprs.tar.xz",
-      "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1143173.0e38b80e8995/nixexprs.tar.xz",
-      "hash": "sha256-Tc0WyYoS6/KxHqm+f/ooxVXN+gkCKskTbI52wMeiFdI="
+      "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1143916.23bf3288d87f/nixexprs.tar.xz",
+      "hash": "sha256-vaHcLEvJYSWZxA8JACbMyoInlrige/XJbC8mJBsitds="
     },
     "noctalia-git": {
       "type": "Git",
@@ -16,9 +16,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "98966b3fbdb0e6938da824a3e90a8423441900a7",
-      "url": "https://github.com/noctalia-dev/noctalia/archive/98966b3fbdb0e6938da824a3e90a8423441900a7.tar.gz",
-      "hash": "sha256-uRSiE9Wiq96ihHJLEFt1CU5c9S8p/WbVr0NeP2k/U6g="
+      "revision": "8d0b311c9200c1e0aa4df0c62c4e2a88c406c93c",
+      "url": "https://github.com/noctalia-dev/noctalia/archive/8d0b311c9200c1e0aa4df0c62c4e2a88c406c93c.tar.gz",
+      "hash": "sha256-nGXTmXryp3BAT0o1+9aIglZamMt4WvRBkyfuPrqsJdA="
     }
   },
   "version": 8
